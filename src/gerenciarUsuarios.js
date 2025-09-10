@@ -1,4 +1,22 @@
-const usuarios = ['matheus', 'marcos', 'lucas', 'joão'];
+// 
+const usuarios = [
+    {
+        nome: 'Mateus',
+        email: 'mateus@gospel.com'
+    },
+    {
+        nome: 'Marcos',
+        email: 'marcos@gospel.com'
+    },
+    {
+        nome: 'Lucas',
+        email: 'lucas@gospel.com'
+    },
+    {
+        nome: 'João',
+        email: 'joao@gospel.com'
+    }
+];
 
 //criar uma função e exportar
 function retornarUsuarios() {
@@ -6,8 +24,12 @@ function retornarUsuarios() {
 }
 
 //add novo usuario
-function adicionarNovoUsuario(nome) {
-    usuarios.push(nome);
+function adicionarNovoUsuario(usuario) {
+    const usuarioNormalizado = {
+        nome: usuario.nome.toLowerCase(),
+        email: usuario.email.replace('.com', 'com')
+    };
+    usuarios.push(usuarioNormalizado);
 }
 //testar as funções
 module.exports = {
